@@ -1,0 +1,23 @@
+- insert:
+    - id: audio-transcriber
+      name: dsh-audio-transcriber-kdv
+      config:
+        model: Systran/faster-whisper-large-v3
+        mlxModel: mlx-community/whisper-large-v3-mlx
+        backend: auto
+        language: ru
+        numSpeakers: 0
+        clusterThreshold: 0
+        computeType: int8
+        cpuThreads: 8
+        python: python3
+        runtimeDir: ''
+        summaryTemplate: meeting
+        summaryMode: llm
+        llmModel: qwen3.5:4b-64k
+        llmUrl: http://127.0.0.1:11434
+        llmTimeout: 240
+        llmMaxChars: 70000
+        includeTranscript: true
+        includeTimestamps: false
+        voiceNames: {}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Audio transcription with speaker labels",
+    "description": "Adds the transcribe_audio tool, the /transcribe command and an “Audio → text” button in the composer: transcribes audio locally (meeting, call, interview), separates speakers, chooses a summary template and method (meeting, call, interview, none or a custom .md), and lets you independently include or omit the transcript and timestamps in the resulting Markdown. If both switches are off, the file contains only the short summary. After transcription, a “Voices and names” review window shows voice cards with sample utterances and full text: assign real names and merge similar voices, then save changes without rerunning recognition. By default a local Qwen3.5 4B model through Ollama writes a semantic summary; if the model is unavailable, a keyword summary is used automatically. On Apple Silicon it uses fast MLX Whisper, otherwise faster-whisper on CPU; the backend can be chosen explicitly. Transcription downloads Python dependencies and models (~3 GB) into ~/.dsh/audio-transcriber; Ollama and the Qwen model are installed separately. All processing is local; audio and text never leave the machine. Requires macOS/Linux, python3 and afconvert (macOS) or ffmpeg. Speaker labels and the summary are best-effort; verify against the transcript."
+  }
+}

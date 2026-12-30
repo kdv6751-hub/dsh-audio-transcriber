@@ -1,0 +1,63 @@
+{
+  "name": "dsh-audio-transcriber-kdv",
+  "version": "0.5.0",
+  "description": "Local audio transcription, speaker diarization, speaker names and merging, optional timestamps, and Qwen/Ollama or keyword summaries.",
+  "license": "MIT",
+  "author": "kdv6751-hub",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kdv6751-hub/dsh-audio-transcriber.git"
+  },
+  "homepage": "https://github.com/kdv6751-hub/dsh-audio-transcriber#readme",
+  "bugs": {
+    "url": "https://github.com/kdv6751-hub/dsh-audio-transcriber/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "audio",
+    "transcription",
+    "speaker-diarization",
+    "whisper",
+    "mlx",
+    "ollama"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/worker.py",
+    "lib/postprocess.py",
+    "templates/*.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-commands"
+      ]
+    }
+  }
+}
